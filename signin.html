@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/landingpage.css' %}">
+    <link rel="stylesheet" href="{% static 'css/signin.css' %}">
+</head>
+<body>
+    <section class="section-padding">
+        <div class="container">
+            <div class="signin-content">
+                <div class="blob-image">
+                    <div class="logo">
+                        <div class="logo-icon"></div>
+                        <div class="logo-text">EcoSwap</div>
+                    </div>
+                    <h1>Welcome <br> Back!</h1>
+                </div>
+                <form action="{% url 'signin' %}" method="post" class="signin-form">
+                    {% csrf_token %}
+                    <h1>Login</h1>
+                    <p>Welcome back please login to your account</p>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="username" placeholder="Username" value="{{ username }}">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="password" placeholder="Password" value="{{ password }}">
+                    <div class="two-col">
+                        <div class="remember">
+                            <input type="checkbox" class="remember_me">
+                            <label for="remember_me">Remember Me</label>
+                        </div>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="submit btn">Login</button>
+                    <p>Don't have an account sign up <a href="{% url 'signup' %}">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
